@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmaCare - Your Trusted Pharmacy Partner</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-mark"></div>
+        <span class="brand-name">PharmaCare</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active" data-page="landing">Home</a></li>
+        <li><a href="#" class="nav-link" data-page="consultation">Consultation</a></li>
+        <li><a href="#" class="nav-link" data-page="catalog">Medicines</a></li>
+        <li><a href="#" class="nav-link" data-page="checkout">Checkout</a></li>
+        <li><a href="#" class="nav-link admin-link" data-page="admin">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="cart-icon" id="cartIcon" onclick="showPage('checkout')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+        <button class="btn-primary nav-cta" onclick="showPage('consultation')">Get Consultation</button>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== LANDING PAGE ===== -->
+  <div id="page-landing" class="page active">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-content">
+        <div class="hero-badge reveal-up">Trusted Since 2015</div>
+        <h1 class="hero-title reveal-up delay-1">
+          Healthcare<br/>
+          <em>Reimagined</em><br/>
+          for Cameroon
+        </h1>
+        <p class="hero-subtitle reveal-up delay-2">
+          Professional pharmaceutical guidance, curated medicines, and seamless mobile payments — all in one place.
+        </p>
+        <div class="hero-actions reveal-up delay-3">
+          <button class="btn-primary btn-lg" onclick="showPage('consultation')">Start Consultation</button>
+          <button class="btn-outline btn-lg" onclick="showPage('catalog')">Browse Medicines</button>
+        </div>
+        <div class="hero-stats reveal-up delay-4">
+          <div class="stat">
+            <span class="stat-number">12,400+</span>
+            <span class="stat-label">Patients Served</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">800+</span>
+            <span class="stat-label">Medicine Catalog</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">Satisfaction Rate</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal-right delay-2">
+        <div class="hero-card glass-card">
+          <div class="pulse-ring"></div>
+          <div class="hero-card-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="hero-card-content">
+            <span class="hero-card-label">Health Status</span>
+            <span class="hero-card-value">Monitoring Active</span>
+          </div>
+        </div>
+        <div class="hero-card-2 glass-card">
+          <div class="hero-card-icon small">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span>Prescription Verified</span>
+        </div>
+        <div class="hero-card-3 glass-card">
+          <div class="hero-card-icon small">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <span>Delivery: 2-4 hours</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+      <div class="section-container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">What We Offer</span>
+          <h2 class="section-title">Complete Healthcare Services</h2>
+          <p class="section-subtitle">From symptom assessment to doorstep delivery, we cover every step of your healthcare journey.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card glass-card reveal-up delay-1">
+            <div class="service-icon blue">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <h3>Symptom Consultation</h3>
+            <p>Describe your symptoms and receive instant medication recommendations from our curated medical database.</p>
+            <a href="#" class="service-link" onclick="showPage('consultation')">Get Assessed</a>
+          </div>
+          <div class="service-card glass-card reveal-up delay-2">
+            <div class="service-icon emerald">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <h3>Curated Medicines</h3>
+            <p>Browse our extensive catalog of quality-assured over-the-counter and prescription medications.</p>
+            <a href="#" class="service-link" onclick="showPage('catalog')">Browse Catalog</a>
+          </div>
+          <div class="service-card glass-card reveal-up delay-3">
+            <div class="service-icon teal">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            </div>
+            <h3>Mobile Payments</h3>
+            <p>Pay conveniently with MTN Mobile Money, Orange Money, or Virtual Card — all secured and instant.</p>
+            <a href="#" class="service-link" onclick="showPage('checkout')">Pay Now</a>
+          </div>
+          <div class="service-card glass-card reveal-up delay-4">
+            <div class="service-icon violet">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3>Express Delivery</h3>
+            <p>Same-day delivery across Douala and Yaounde. Track your order in real time from pharmacy to door.</p>
+            <a href="#" class="service-link" onclick="showPage('catalog')">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+      <div class="section-container">
+        <div class="trust-inner">
+          <div class="trust-text reveal-left">
+            <span class="section-tag">Why PharmaCare</span>
+            <h2 class="section-title">Certified. Reliable. Accessible.</h2>
+            <p>PharmaCare is registered with the Ministry of Public Health of Cameroon and operates under full pharmaceutical compliance standards. Every product on our platform has been verified for authenticity and proper storage.</p>
+            <ul class="trust-list">
+              <li>
+                <div class="trust-check"></div>
+                <span>Licensed by Cameroon Ministry of Public Health</span>
+              </li>
+              <li>
+                <div class="trust-check"></div>
+                <span>ISO 9001 certified supply chain management</span>
+              </li>
+              <li>
+                <div class="trust-check"></div>
+                <span>Cold-chain storage for temperature-sensitive medicines</span>
+              </li>
+              <li>
+                <div class="trust-check"></div>
+                <span>24/7 pharmacist support via chat and call</span>
+              </li>
+            </ul>
+          </div>
+          <div class="trust-visual reveal-right">
+            <div class="trust-card glass-card">
+              <div class="trust-metric">
+                <span class="metric-big">4.9</span>
+                <div>
+                  <div class="stars">
+                    <span class="star filled"></span>
+                    <span class="star filled"></span>
+                    <span class="star filled"></span>
+                    <span class="star filled"></span>
+                    <span class="star filled"></span>
+                  </div>
+                  <span class="metric-label">Average Rating</span>
+                </div>
+              </div>
+              <div class="trust-reviews">
+                <div class="mini-review">
+                  <div class="reviewer-avatar" style="background:var(--emerald-light)">A</div>
+                  <div>
+                    <strong>Amina T.</strong>
+                    <p>"Fast delivery and genuine products. Highly recommended."</p>
+                  </div>
+                </div>
+                <div class="mini-review">
+                  <div class="reviewer-avatar" style="background:var(--blue-light)">K</div>
+                  <div>
+                    <strong>Kevin N.</strong>
+                    <p>"The symptom checker guided me perfectly. Excellent service."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="section-container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="nav-brand" style="margin-bottom:1rem">
+              <div class="brand-mark"></div>
+              <span class="brand-name">PharmaCare</span>
+            </div>
+            <p>Your trusted pharmaceutical partner in Cameroon. Health is not a privilege, it is a right.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#" onclick="showPage('consultation')">Symptom Consultation</a></li>
+              <li><a href="#" onclick="showPage('catalog')">Medicine Catalog</a></li>
+              <li><a href="#">Prescription Upload</a></li>
+              <li><a href="#">Home Delivery</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Our Pharmacists</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="#">Akwa, Douala, Cameroon</a></li>
+              <li><a href="#">+237 650 000 000</a></li>
+              <li><a href="#">info@pharmacare.cm</a></li>
+              <li><a href="#">Mon-Sat 7AM - 9PM</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>2025 PharmaCare Cameroon. All rights reserved. Registered with the Ministry of Public Health.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== CONSULTATION PAGE ===== -->
+  <div id="page-consultation" class="page">
+    <div class="page-hero slim">
+      <h1 class="page-hero-title">Symptom Consultation</h1>
+      <p class="page-hero-subtitle">Select your symptoms below for professional over-the-counter recommendations</p>
+    </div>
+    <div class="consultation-container section-container">
+
+      <!-- Disclaimer -->
+      <div class="disclaimer-box">
+        <div class="disclaimer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <p><strong>Medical Disclaimer:</strong> This tool provides general guidance only. For serious or persistent symptoms, please consult a licensed physician. This is not a substitute for professional medical advice.</p>
+      </div>
+
+      <!-- Symptom Selection -->
+      <div class="consultation-layout">
+        <div class="symptom-panel glass-card">
+          <h2 class="panel-title">Step 1 — Select Symptoms</h2>
+          <p class="panel-subtitle">Check all that apply to your current condition</p>
+
+          <div class="symptom-search-wrap">
+            <svg class="symptom-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="symptomSearch" class="symptom-search" placeholder="Search symptoms..." oninput="filterSymptoms()" />
+          </div>
+
+          <div class="symptom-categories" id="symptomCategories">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="patient-info-section">
+            <h3>Step 2 — Patient Profile</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Age Group</label>
+                <select class="form-select" id="patientAge">
+                  <option value="child">Child (0-12)</option>
+                  <option value="teen">Teen (13-17)</option>
+                  <option value="adult" selected>Adult (18-59)</option>
+                  <option value="senior">Senior (60+)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Symptom Duration</label>
+                <select class="form-select" id="symptomDuration">
+                  <option value="less24">Less than 24 hours</option>
+                  <option value="1to3days">1 - 3 days</option>
+                  <option value="3to7days">3 - 7 days</option>
+                  <option value="over7days">Over 7 days</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Known Allergies</label>
+              <input type="text" class="form-input" id="knownAllergies" placeholder="e.g., Penicillin, Aspirin (leave blank if none)" />
+            </div>
+          </div>
+
+          <button class="btn-primary btn-full" onclick="runDiagnosis()">Analyze Symptoms</button>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel" id="resultsPanel">
+          <div class="results-empty glass-card" id="resultsEmpty">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="1"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p>Select your symptoms and click <strong>Analyze Symptoms</strong> to receive personalized recommendations.</p>
+          </div>
+          <div id="diagnosisResults" class="diagnosis-results hidden"></div>
+        </div>
+      </div>
+
+      <!-- Consultation History -->
+      <div class="consultation-history glass-card" id="consultationHistory">
+        <h3>Recent Consultations</h3>
+        <div id="historyList" class="history-list">
+          <p class="empty-state-text">No consultation history yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CATALOG PAGE ===== -->
+  <div id="page-catalog" class="page">
+    <div class="page-hero slim">
+      <h1 class="page-hero-title">Medicine Catalog</h1>
+      <p class="page-hero-subtitle">Browse our complete range of certified pharmaceutical products</p>
+    </div>
+    <div class="catalog-container section-container">
+
+      <!-- Catalog Controls -->
+      <div class="catalog-controls glass-card">
+        <div class="catalog-search-wrap">
+          <svg class="symptom-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="catalogSearch" class="catalog-search" placeholder="Search medicines, active ingredients..." oninput="filterCatalog()" />
+        </div>
+        <div class="catalog-filters">
+          <button class="filter-btn active" data-category="all" onclick="filterByCategory(this, 'all')">All</button>
+          <button class="filter-btn" data-category="analgesics" onclick="filterByCategory(this, 'analgesics')">Analgesics</button>
+          <button class="filter-btn" data-category="antibiotics" onclick="filterByCategory(this, 'antibiotics')">Antibiotics</button>
+          <button class="filter-btn" data-category="antifungals" onclick="filterByCategory(this, 'antifungals')">Antifungals</button>
+          <button class="filter-btn" data-category="antiparasitics" onclick="filterByCategory(this, 'antiparasitics')">Antiparasitics</button>
+          <button class="filter-btn" data-category="vitamins" onclick="filterByCategory(this, 'vitamins')">Vitamins</button>
+          <button class="filter-btn" data-category="dermatology" onclick="filterByCategory(this, 'dermatology')">Dermatology</button>
+          <button class="filter-btn" data-category="gastro" onclick="filterByCategory(this, 'gastro')">Gastro</button>
+        </div>
+        <div class="catalog-sort">
+          <select class="form-select" id="catalogSort" onchange="sortCatalog()">
+            <option value="name-asc">Name A-Z</option>
+            <option value="name-desc">Name Z-A</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-meta" id="catalogMeta">
+        <span id="resultCount">Showing all products</span>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHECKOUT PAGE ===== -->
+  <div id="page-checkout" class="page">
+    <div class="page-hero slim">
+      <h1 class="page-hero-title">Checkout</h1>
+      <p class="page-hero-subtitle">Review your order and complete your payment securely</p>
+    </div>
+    <div class="checkout-container section-container">
+      <div class="checkout-layout">
+
+        <!-- Cart Summary -->
+        <div class="cart-panel">
+          <div class="glass-card">
+            <h2 class="panel-title">Order Summary</h2>
+            <div id="cartItems" class="cart-items">
+              <!-- Rendered by JS -->
+            </div>
+            <div class="cart-empty hidden" id="cartEmpty">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--grey-400)" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              <p>Your cart is empty.</p>
+              <button class="btn-outline" onclick="showPage('catalog')">Browse Medicines</button>
+            </div>
+            <div class="cart-totals" id="cartTotals">
+              <div class="total-row">
+                <span>Subtotal</span>
+                <span id="subtotalDisplay">0 XAF</span>
+              </div>
+              <div class="total-row">
+                <span>Delivery Fee</span>
+                <span id="deliveryFee">500 XAF</span>
+              </div>
+              <div class="total-row total-final">
+                <span>Total</span>
+                <span id="totalDisplay">0 XAF</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery Details -->
+          <div class="glass-card" style="margin-top:1.5rem">
+            <h2 class="panel-title">Delivery Information</h2>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" id="deliveryName" placeholder="Jean-Baptiste Mbarga" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="text" class="form-input" id="deliveryPhone" placeholder="+237 6XX XXX XXX" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Delivery Address</label>
+              <input type="text" class="form-input" id="deliveryAddress" placeholder="Neighbourhood, City" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <select class="form-select" id="deliveryCity">
+                <option value="">Select City</option>
+                <option>Douala</option>
+                <option>Yaounde</option>
+                <option>Bafoussam</option>
+                <option>Garoua</option>
+                <option>Bamenda</option>
+                <option>Maroua</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Panel -->
+        <div class="payment-panel glass-card">
+          <h2 class="panel-title">Payment Method</h2>
+          <p class="panel-subtitle">Select your preferred payment option</p>
+
+          <div class="payment-methods">
+            <!-- MTN Mobile Money -->
+            <div class="payment-option" id="pay-mtn" onclick="selectPayment('mtn')">
+              <div class="payment-radio" id="radio-mtn"></div>
+              <div class="payment-logo mtn-logo">
+                <div class="mtn-brand">
+                  <span class="mtn-text">MTN</span>
+                  <span class="mtn-sub">Mobile Money</span>
+                </div>
+              </div>
+              <div class="payment-info">
+                <strong>MTN MoMo</strong>
+                <span>Instant transfer from your MTN number</span>
+              </div>
+            </div>
+
+            <!-- Orange Money -->
+            <div class="payment-option" id="pay-orange" onclick="selectPayment('orange')">
+              <div class="payment-radio" id="radio-orange"></div>
+              <div class="payment-logo orange-logo">
+                <div class="orange-brand">
+                  <span class="orange-text">Orange</span>
+                  <span class="orange-sub">Money</span>
+                </div>
+              </div>
+              <div class="payment-info">
+                <strong>Orange Money</strong>
+                <span>Pay securely with Orange network</span>
+              </div>
+            </div>
+
+            <!-- Virtual Card -->
+            <div class="payment-option" id="pay-card" onclick="selectPayment('card')">
+              <div class="payment-radio" id="radio-card"></div>
+              <div class="payment-logo card-logo">
+                <div class="card-icons">
+                  <div class="card-chip"></div>
+                  <div class="card-brand-dots">
+                    <div class="dot dot-left"></div>
+                    <div class="dot dot-right"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="payment-info">
+                <strong>Virtual Card</strong>
+                <span>Visa / Mastercard / UBA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Forms -->
+          <div id="paymentForm" class="payment-form-area"></div>
+
+          <button class="btn-primary btn-full pay-btn" id="payButton" onclick="processPayment()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.5rem"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            Complete Payment
+          </button>
+
+          <p class="payment-security-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Secured by 256-bit SSL encryption. Your financial data is never stored.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN LOGIN MODAL ===== -->
+  <div id="adminLoginModal" class="modal-overlay hidden">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h2>Admin Portal</h2>
+        <p>Restricted Access — Authorized Personnel Only</p>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-input" id="adminUsername" placeholder="admin@pharmacare.cm" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="password-wrap">
+            <input type="password" class="form-input" id="adminPassword" placeholder="Enter password" />
+            <button class="password-toggle" onclick="toggleAdminPass()">
+              <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="loginError" class="login-error hidden">Invalid credentials. Please try again.</div>
+        <button class="btn-primary btn-full" onclick="attemptAdminLogin()">Sign In</button>
+        <p class="demo-hint">Demo credentials: admin / pharma2025</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN DASHBOARD ===== -->
+  <div id="page-admin" class="page">
+    <div class="admin-layout">
+
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark small"></div>
+          <span>PharmaCare</span>
+          <span class="admin-badge">Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-link active" onclick="showAdminTab('overview', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </a>
+          <a href="#" class="sidebar-link" onclick="showAdminTab('inventory', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            Inventory
+          </a>
+          <a href="#" class="sidebar-link" onclick="showAdminTab('transactions', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            Transactions
+          </a>
+          <a href="#" class="sidebar-link" onclick="showAdminTab('consultations', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Consultations
+          </a>
+          <a href="#" class="sidebar-link logout-link" onclick="adminLogout()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Log Out
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Admin Main Content -->
+      <main class="admin-main">
+        <div class="admin-topbar">
+          <h1 id="adminPageTitle">Dashboard Overview</h1>
+          <div class="admin-topbar-right">
+            <div class="admin-time" id="adminTime"></div>
+            <div class="admin-avatar">A</div>
+          </div>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="admin-tab-overview" class="admin-tab active">
+          <div class="admin-kpi-grid">
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon emerald">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value" id="kpiRevenue">0 XAF</span>
+                <span class="kpi-label">Total Revenue</span>
+              </div>
+              <span class="kpi-trend up" id="kpiRevenueTrend">+0%</span>
+            </div>
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon blue">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value" id="kpiOrders">0</span>
+                <span class="kpi-label">Total Orders</span>
+              </div>
+              <span class="kpi-trend up" id="kpiOrdersTrend">+0</span>
+            </div>
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon teal">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value" id="kpiConsultations">0</span>
+                <span class="kpi-label">Consultations</span>
+              </div>
+              <span class="kpi-trend up" id="kpiConsultationsTrend">+0</span>
+            </div>
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon violet">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value" id="kpiProducts">0</span>
+                <span class="kpi-label">Products in Stock</span>
+              </div>
+              <span class="kpi-trend neutral" id="kpiProductsTrend">--</span>
+            </div>
+          </div>
+
+          <div class="admin-two-col">
+            <div class="glass-card">
+              <h3 class="admin-section-title">Recent Orders</h3>
+              <table class="admin-table" id="recentOrdersTable">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrdersBody">
+                  <tr><td colspan="5" class="empty-table-row">No orders yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="glass-card">
+              <h3 class="admin-section-title">Low Stock Alert</h3>
+              <div id="lowStockList" class="low-stock-list">
+                <p class="empty-state-text">All products sufficiently stocked.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inventory Tab -->
+        <div id="admin-tab-inventory" class="admin-tab hidden">
+          <div class="admin-toolbar">
+            <input type="text" class="form-input" id="inventorySearch" placeholder="Search inventory..." oninput="filterInventory()" style="max-width:300px" />
+            <button class="btn-primary" onclick="openAddProductModal()">Add New Product</button>
+          </div>
+          <div class="glass-card" style="margin-top:1rem">
+            <table class="admin-table" id="inventoryTable">
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Price (XAF)</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div id="admin-tab-transactions" class="admin-tab hidden">
+          <div class="glass-card">
+            <h3 class="admin-section-title">All Transactions</h3>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Date & Time</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsTableBody">
+                <tr><td colspan="7" class="empty-table-row">No transactions recorded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Consultations Tab -->
+        <div id="admin-tab-consultations" class="admin-tab hidden">
+          <div class="glass-card">
+            <h3 class="admin-section-title">Consultation Logs</h3>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Symptoms</th>
+                  <th>Age Group</th>
+                  <th>Recommendations</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody id="consultationLogsBody">
+                <tr><td colspan="5" class="empty-table-row">No consultations recorded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== ADD PRODUCT MODAL ===== -->
+  <div id="addProductModal" class="modal-overlay hidden">
+    <div class="modal glass-card" style="max-width:520px">
+      <div class="modal-header">
+        <h2>Add New Product</h2>
+        <button class="modal-close" onclick="closeAddProductModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Product Name</label>
+            <input type="text" class="form-input" id="newProductName" placeholder="e.g., Amoxicillin 500mg" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="newProductCategory">
+              <option value="analgesics">Analgesics</option>
+              <option value="antibiotics">Antibiotics</option>
+              <option value="antifungals">Antifungals</option>
+              <option value="antiparasitics">Antiparasitics</option>
+              <option value="vitamins">Vitamins</option>
+              <option value="dermatology">Dermatology</option>
+              <option value="gastro">Gastro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Price (XAF)</label>
+            <input type="number" class="form-input" id="newProductPrice" placeholder="1500" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock Quantity</label>
+            <input type="number" class="form-input" id="newProductStock" placeholder="100" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-input" id="newProductDescription" rows="3" placeholder="Brief description of the medication..."></textarea>
+        </div>
+        <button class="btn-primary btn-full" onclick="addNewProduct()">Add to Inventory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAYMENT SUCCESS MODAL ===== -->
+  <div id="paymentSuccessModal" class="modal-overlay hidden">
+    <div class="modal glass-card success-modal">
+      <div class="success-icon-wrap">
+        <div class="success-circle">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+      <h2>Payment Successful</h2>
+      <p id="successMessage">Your order has been confirmed. You will receive a confirmation shortly.</p>
+      <div class="success-receipt" id="successReceipt"></div>
+      <button class="btn-primary" onclick="closePaymentSuccess()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
